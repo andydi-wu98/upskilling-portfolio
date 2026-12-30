@@ -86,4 +86,44 @@ ORDER BY sites.site_id, subjects.subject_id;
 - No commas in the WHERE clause (conditions join with AND/OR), and no trailing comma in the SELECT list.
 - Exact names and spelling: tables are plural (subjects, sites), the column is city (not cite), and text values must match exactly (Mississauga); a misspelled value fails silently, returning fewer rows with no error.
 
+## Repetition set (extra practice, Andy's request, same night)
+
+R1, roster with city (12 rows):
+
+```sql
+SELECT subjects.subject_id, sites.city, sites.site_name, subjects.protocol
+FROM subjects
+JOIN sites ON subjects.site_id = sites.site_id
+ORDER BY subjects.subject_id;
+```
+
+R2, Withdrawn subjects in Toronto or London (2 rows: SUB-003, SUB-005):
+
+```sql
+SELECT subjects.subject_id, sites.site_name, sites.city, subjects.protocol
+FROM subjects
+JOIN sites ON subjects.site_id = sites.site_id
+WHERE subjects.status = 'Withdrawn'
+  AND sites.city IN ('Toronto', 'London')
+ORDER BY subjects.subject_id;
+```
+
+R3, LEFT JOIN with protocol (13 rows):
+
+```sql
+SELECT sites.site_name, sites.city, subjects.subject_id, subjects.protocol
+FROM sites
+LEFT JOIN subjects ON sites.site_id = subjects.site_id
+ORDER BY sites.site_id, subjects.subject_id;
+```
+
+R4, empty-site flag with site_id (1 row: S04):
+
+```sql
+SELECT sites.site_name, sites.site_id, sites.city
+FROM sites
+LEFT JOIN subjects ON sites.site_id = subjects.site_id
+WHERE subjects.subject_id IS NULL;
+```
+
 All data is synthetic. No real patient or trial data.
