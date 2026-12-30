@@ -6,6 +6,6 @@ Phase 2 project (weeks 5–8). Builds centralized monitoring views from syntheti
 - Open query counts and query aging
 - Protocol deviation rates by site
 
-Outputs: Jupyter notebook, rendered HTML export, and screenshots so the results can be reviewed without running code.
+Planned outputs: Jupyter notebook, rendered HTML export, and screenshots so the results can be reviewed without running code.
 
 All data is synthetic. No real patient or trial data.

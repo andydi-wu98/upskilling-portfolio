@@ -114,7 +114,7 @@ WHERE status = 'Active'
 
 IN works for one column with many values; different columns still join with AND. Ranges use BETWEEN.
 
-## Lessons locked in
+## Key takeaways
 
 - OR needs a full condition on both sides.
 - The semicolon ends a query; it only goes at the end.

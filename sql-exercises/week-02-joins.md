@@ -185,7 +185,7 @@ LEFT JOIN subjects ON sites.site_id = subjects.site_id
 WHERE subjects.subject_id IS NULL;
 ```
 
-## Lessons locked in
+## Key takeaways
 
 - The ON condition pairs the shared column (site_id in both tables); qualify shared column names with their table (subjects.site_id, sites.site_id).
 - INNER JOIN returns only matches on both sides; LEFT JOIN keeps every row of the first table, filling the other table's columns with NULL.

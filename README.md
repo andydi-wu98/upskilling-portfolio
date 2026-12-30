@@ -9,6 +9,7 @@ This portfolio collects my upskilling work at the intersection of clinical opera
 - `sql-exercises/` — SQL practice on synthetic clinical trial data (enrollment logs, data queries, protocol deviations), each exercise framed around a real centralized-monitoring question.
 - `centralized-monitoring-dashboard/` — Python (pandas) project building centralized monitoring views from synthetic EDC-style data: enrollment vs target, query aging, deviation rates by site.
 - `ai-governance/` — Evaluation-governance writing: how to validate AI tools for clinical research workflows, including privacy and security posture (PHIPA/PIPEDA, 21 CFR Part 11).
+- Capstone (weeks 14–15) — an end-to-end project combining the three phases: SQL site metrics, a pandas centralized monitoring dashboard, and a governance assessment of an AI tool that flags outlier sites.
 
 ## Background
 
