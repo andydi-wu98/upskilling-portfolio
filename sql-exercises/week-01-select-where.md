@@ -1,8 +1,59 @@
 # Week 1: SELECT / WHERE
 
-Completed 2026-12-23 (launched a day early, ahead of the Thursday slot).
+Completed 2026-12-23.
 
-Synthetic table `subjects`: subject_id, site_id, protocol, status, enrolled_date (12 rows across sites S01, S02, S03, S05 and protocols ONC-101 / ONC-102).
+## The lesson
+
+### What a table is
+
+A database stores data in tables. A table has **columns** (one kind of fact, such as status) and **rows** (one record each, such as one subject). Every query in this phase reads from a table and returns a smaller table as its result.
+
+### Query anatomy
+
+A basic query has up to four parts, always in this order:
+
+```sql
+SELECT column1, column2   -- which columns to show
+FROM table_name           -- which table to read
+WHERE condition           -- which rows to keep (optional)
+ORDER BY column;          -- how to sort the result (optional)
+```
+
+- **SELECT** lists the columns in the result, in the order they should appear. It does not filter anything; it only chooses what is shown.
+- **FROM** names the one table being read.
+- **WHERE** filters rows. Each row is tested against the condition; only rows where it is true are returned. A condition compares a column to a value, for example `status = 'Active'`.
+- **ORDER BY** sorts the result rows. Ascending (A to Z, earliest date first) is the default; `DESC` reverses it. Without ORDER BY, row order is not guaranteed.
+- The **semicolon** marks the end of the query. It goes once, at the very end.
+
+### Writing values and conditions
+
+- Text values go in **single quotes**: `'Active'`, `'ONC-101'`. Numbers and dates in this dataset are also written quoted when they are stored as text or dates: `'2026-09-01'`.
+- Matching is exact, including case and spelling: `'active'` does not match `'Active'`.
+- Comparison operators: `=` equal, `>` after/greater than, `<` before/less than.
+- **AND** requires both conditions to be true. **OR** requires at least one. Each side of AND/OR must be a complete condition: `site_id = 'S02' OR site_id = 'S05'`, never `site_id = ('S02' OR 'S05')`.
+- AND is evaluated before OR. When mixing them, group the OR conditions in **parentheses** so the intended logic survives: `status = 'Active' AND (site_id = 'S02' OR site_id = 'S05')`.
+- Commas appear only in the SELECT column list. WHERE conditions are joined by AND/OR, never by commas.
+- **IN** is shorthand for an OR chain on one column: `site_id IN ('S02', 'S05')` means the same as `site_id = 'S02' OR site_id = 'S05'`. The `=` is replaced by IN, not combined with it.
+- **BETWEEN** covers a range: `enrolled_date BETWEEN '2026-09-01' AND '2026-09-30'`.
+
+### The data
+
+Synthetic table `subjects`: subject_id, site_id, protocol, status, enrolled_date. 12 rows; sites S01, S02, S03, S05; protocols ONC-101 and ONC-102.
+
+| subject_id | site_id | protocol | status | enrolled_date |
+|---|---|---|---|---|
+| SUB-001 | S01 | ONC-101 | Active | 2026-08-14 |
+| SUB-002 | S02 | ONC-101 | Active | 2026-09-18 |
+| SUB-003 | S01 | ONC-101 | Withdrawn | 2026-10-02 |
+| SUB-004 | S01 | ONC-102 | Active | 2026-09-25 |
+| SUB-005 | S05 | ONC-101 | Withdrawn | 2026-11-06 |
+| SUB-006 | S03 | ONC-101 | Active | 2026-10-21 |
+| SUB-007 | S02 | ONC-102 | Active | 2026-08-28 |
+| SUB-008 | S01 | ONC-101 | Screening | 2026-11-19 |
+| SUB-009 | S05 | ONC-101 | Active | 2026-09-09 |
+| SUB-010 | S03 | ONC-101 | Completed | 2026-07-30 |
+| SUB-011 | S03 | ONC-102 | Active | 2026-10-30 |
+| SUB-012 | S05 | ONC-101 | Active | 2026-11-12 |
 
 ## Task 1: All subjects on protocol ONC-101 (9 rows)
 
